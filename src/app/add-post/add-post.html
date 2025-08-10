@@ -1,0 +1,71 @@
+<div class="max-w-md mx-auto mt-8 p-6 bg-white rounded-lg shadow-md">
+  <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">
+    Add New Post
+  </h2>
+
+  <form [formGroup]="postFormService.postsForm">
+    <div class="mb-4">
+      <label for="userId" class="block text-sm font-medium text-gray-700 mb-2"
+        >User ID</label
+      >
+      <input
+        type="number"
+        id="userId"
+        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+        formControlName="userId"
+        placeholder="Enter user ID"
+      />
+      @if(postFormService.postsForm.get('userId')?.invalid && postFormService.postsForm.get('userId')?.touched)
+      {
+      <div class="text-red-500 text-sm mt-1">
+        User ID is required and must be at least 1
+      </div>
+      }
+    </div>
+
+    <div class="mb-4">
+      <label for="title" class="block text-sm font-medium text-gray-700 mb-2"
+        >Title</label
+      >
+      <input
+        type="text"
+        id="title"
+        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+        formControlName="title"
+        placeholder="Enter post title"
+      />
+      @if(postFormService.postsForm.get('title')?.invalid && postFormService.postsForm.get('title')?.touched) {
+      <div class="text-red-500 text-sm mt-1">
+        Title is required and must be at least 3 characters
+      </div>
+      }
+    </div>
+
+    <div class="mb-6">
+      <label for="body" class="block text-sm font-medium text-gray-700 mb-2"
+        >Content</label
+      >
+      <textarea
+        id="body"
+        rows="4"
+        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+        formControlName="body"
+        placeholder="Enter post content"
+      ></textarea>
+      @if(postFormService.postsForm.get('body')?.invalid && postFormService.postsForm.get('body')?.touched) {
+      <div class="text-red-500 text-sm mt-1">
+        Content is required and must be at least 10 characters
+      </div>
+      }
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="postFormService.postsForm.invalid"
+      (click)="onSubmit()"
+      class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+    >
+      Submit Post
+    </button>
+  </form>
+</div>

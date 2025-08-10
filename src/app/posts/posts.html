@@ -1,0 +1,52 @@
+<div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    @if(posts && posts.value.length > 0) { @for (post of posts.value; track post.id) {
+    <div
+      class="border rounded-lg p-4 shadow-md hover:shadow-lg transition-shadow"
+    >
+      <div class="text-lg font-semibold mt-1">
+        <span class="font-bold">User ID:</span> {{ post.userId }}
+      </div>
+      <div class="text-xl font-bold mt-2">
+        <span class="font-bold">ID:</span> {{ post.id }}
+      </div>
+      <div class="text-gray-600">
+        <span class="font-bold">Title:</span> {{ post.title }}
+      </div>
+      <div class="text-gray-600">
+        <span class="font-bold">Body:</span> {{ post.body }}
+      </div>
+      <div class="flex justify-end gap-2 mt-4">
+        <button
+          [routerLink]="['/update-post', post.id]"
+          (click)="onUpdate(post)"
+          class="px-4 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600 transition-colors"
+        >
+          Update
+        </button>
+        <button
+          (click)="onDelete(post.id)"
+          class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600 transition-colors"
+        >
+          Delete
+        </button>
+      </div>
+    </div>
+    } } @else if(posts.value && posts.value.length === 0) {
+    <div class="flex justify-center items-center h-screen">
+      <div class="text-center">
+        <p class="text-gray-600">No posts found</p>
+      </div>
+    </div>
+    } @else {
+    <div class="flex justify-center items-center h-screen">
+      <div class="text-center">
+        <div
+          class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto"
+        ></div>
+        <p class="mt-2 text-gray-600">Loading posts...</p>
+      </div>
+    </div>
+    }
+  </div>
+</div>

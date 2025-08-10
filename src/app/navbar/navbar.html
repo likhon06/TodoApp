@@ -1,0 +1,23 @@
+<div class="flex justify-between items-center p-4">
+  <h1>Posts</h1>
+  <div class="md:flex gap-4 lg:flex sm:hidden xm:hidden">
+    <button
+      [routerLink]="['/']"
+      class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-700"
+    >
+      Home
+    </button>
+    <button
+      [routerLink]="['/about']"
+      class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-700"
+    >
+      About
+    </button>
+    <button
+      [routerLink]="['/add-post']"
+      class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-700"
+    >
+      Add Post
+    </button>
+  </div>
+</div>
